@@ -1,4 +1,4 @@
-# Networking
+# 🌐 ZOA.Networking
 
 Networking support is designed into **ZOA Foundation** so that higher-level packages (inventory/equipment/weapon modding) can be multiplayer-ready without coupling to a single networking product.
 

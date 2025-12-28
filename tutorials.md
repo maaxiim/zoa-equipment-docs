@@ -1,52 +1,42 @@
-# Tutorials
+# 📚 Tutorials
 
-This section provides end-to-end walkthroughs that combine multiple ZOA packages and tools.
+This section is task-focused. If you are looking for conceptual background first, read:
 
-All tutorials assume you have:
+- [Core Concepts](core-concepts.md)
+- [Weapon Modding](weapon-modding.md)
+- [Inventory](inventory.md)
 
-- Imported the **Equipment Demo** sample
-- Opened the **Control Center**
-- Verified input/UI works in the demo scene
+## Recommended order
 
-If you are starting from scratch, begin with **Getting Started**.
+1. **Get a demo running**
+   - [Getting Started](getting-started.md)
+   - [Demos & Samples](demos-and-samples.md)
+2. **Author your first weapon taxonomy**
+   - [Create Weapon Definitions](tutorial-weapon-definitions.md)
+   - [Xenotek "Striker" Series](tutorial-xenotek-striker.md)
+3. **Generate a usable weapon configuration**
+   - [Create Weapon Presets](weapon-preset-wizard.md)
+4. **Test runtime modding**
+   - [Runtime Weapon Modding Inspector](weapon-modding-inspector.md)
+5. **Add content packs / genre libraries**
+   - [Content Packs](content-packs.md)
+   - [Content Pack Installer](content-pack-installer.md)
+   - [Genre Packs](tutorial-genre-packs.md)
+6. **Generate icons**
+   - [Icon Studio](tutorial-icon-studio.md)
 
----
+## Quick “how do I…?”
 
-## Tutorial list
+### Add ZOA to my existing scene
 
-### 1) Create a Weapon Set and Taxonomy (Xenotek Striker)
+Use the Project Configurator:
 
-Build a complete weapon taxonomy from a fictional manufacturer:
+- [Project Configurator](project-configurator.md)
 
-- Weapon set
-- Manufacturer
-- Family
-- Classes, calibers
-- Models (XR‑2 → XR‑15)
+### Show an inventory UI
 
-This gives you a structured library you can later expand with additional manufacturers and series.
+- [Inventory UI](inventory-ui.md)
 
-### 2) Create Weapon Definitions and Attachments
+### Create a Tarkov-style weapon inspector
 
-Turn taxonomy into playable content:
-
-- Create `WeaponDefinition` assets that reference models
-- Define root mount points (optic, barrel, underbarrel, magazine, etc.)
-- Create attachment definitions and install/uninstall at runtime
-
-### 3) Generate Icons with Icon Studio
-
-Produce consistent icons and silhouettes:
-
-- Configure icon prefabs on definitions
-- Batch render icons
-- Generate silhouettes for grid placement previews
-- Apply results back to definitions
-
-### 4) Install Genre Weapon Packs
-
-Package your weapon libraries so projects install only what they need:
-
-- Sample-based packs
-- Separate UPM package packs
-- Definition generator installers
+- [Runtime Weapon Modding Inspector](weapon-modding-inspector.md)

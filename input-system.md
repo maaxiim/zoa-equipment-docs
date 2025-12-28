@@ -1,4 +1,4 @@
-# Input System
+# 🎮 Input System
 
 ZOA uses Unity’s **Input System** package (`com.unity.inputsystem`) for all input.
 
@@ -103,3 +103,15 @@ For production projects:
 5. Leave `ZOAInputDefaults` as fallback only.
 
 This gives you a stable, team-owned input contract without losing the “drop-in demo” convenience.
+
+---
+
+## Assembly definition references (asmdef)
+
+If your project uses `.asmdef` files, make sure you reference the correct Input System assemblies:
+
+- Runtime: `Unity.InputSystem`
+- UI module: `Unity.InputSystem.UI`
+- Editor tooling (rarely needed directly): `Unity.InputSystem.Editor`
+
+The namespace you write in C# is `UnityEngine.InputSystem`, but **the assembly name is not** `UnityEngine.InputSystem`.

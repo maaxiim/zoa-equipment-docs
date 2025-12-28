@@ -1,4 +1,4 @@
-# Generate Icons with Icon Studio
+# 🖼️ Icon Studio
 
 Icon Studio is the editor pipeline used to generate high-quality icons and silhouettes for inventory items, weapons, and attachments.
 
@@ -15,7 +15,8 @@ It is designed to support:
 
 - You can open **Tools → ZOA → Equipment → Control Center (UITK)**
 - You have definitions that reference 3D prefabs (recommended) via an “icon prefab” field
-  - e.g., `ItemDefinition.iconPrefab`
+  - e.g., `ItemDefinition.iconPrefab` (field name can vary by definition type)
+- For UI validation, import the **Equipment Demo** sample
 
 ---
 
@@ -27,7 +28,7 @@ Recommended properties:
 
 - Clean pivot and scale
 - No gameplay scripts (or scripts disabled)
-- Simple colliders removed (optional)
+- Colliders removed (optional)
 - A stable orientation so all icons are framed consistently
 
 Folder suggestion:
@@ -75,9 +76,19 @@ Run the render:
 - It frames the object, renders to a texture, and writes a PNG into your project
 - It applies the generated texture back to the definition (icon field)
 
+### Rendering weapons with attachments
+
+If you want an icon for a **specific configuration** (e.g., a rifle with a specific optic + suppressor + magazine), generate a **weapon preset** first:
+
+- [Create Weapon Presets](weapon-preset-wizard.md)
+
+Then generate the icon from the preset’s prefab. This ensures the icon matches the actual mod state.
+
 ### Fallback: block model rendering
 
-If a definition has no icon prefab assigned, Icon Studio can render a **block model** based on the item’s inventory footprint. This is intended for early prototyping and ensures your library still has usable icons.
+If a definition has no icon prefab assigned, Icon Studio can render a **block model** based on the item’s inventory footprint.
+
+This is intended for early prototyping and ensures your library still has usable icons.
 
 ---
 
@@ -93,7 +104,20 @@ Render silhouettes similarly and assign them back to the definition.
 
 ---
 
-## Step 7: Validate in UI
+## Step 7: Optional beautifier pass
+
+Many teams prefer icons with small UI-friendly touches:
+
+- Stack indicators
+- Rarity frames
+- Manufacturer marks
+- “Modified” tags for weapons
+
+If you enable the beautifier pipeline, ZOA can apply a post-process pass after rendering (this is typically implemented as a simple texture composition step).
+
+---
+
+## Step 8: Validate in UI
 
 Open the demo inventory UI and confirm:
 
@@ -137,4 +161,4 @@ This makes it easy to:
 
 Continue with:
 
-- **Tutorials → Install Genre Weapon Packs**
+- [Genre Packs](tutorial-genre-packs.md)

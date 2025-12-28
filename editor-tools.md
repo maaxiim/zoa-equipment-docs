@@ -1,119 +1,87 @@
-# Editor Tools
+# 🛠️ Editor Tools
 
-ZOA ships with editor tooling intended to remove most of the “glue” work normally required to stand up an inventory/equipment/weapons pipeline.
+ZOA provides editor tools under the **Tools → ZOA** menu.
 
-The tools are designed around a single principle: **author definitions as ScriptableObjects**, then **build a runtime database** used by inventory/equipment/weapon instances at runtime.
+> If you see menu items in multiple places, make sure you are on a recent build: ZOA tooling is standardized under **Tools/ZOA/...**.
 
----
+## ZOA Equipment Control Center
 
-## ZOA Equipment Control Center (UITK)
+Menu: **Tools → ZOA → Equipment → Control Center**
 
-Open via:
+The Control Center is the “home base” for working with ZOA Equipment. It focuses on **project-wide** tasks:
 
-- **Tools → ZOA → Equipment → Control Center (UITK)**
+- Installing and validating content packs
+- Building or updating the game database
+- Creating demo definitions and scenes
+- Debug and diagnostics UI
 
-The Control Center is the unified window for:
+### Common workflows
 
-- Demo generation (scene, UI prefabs, baseline definitions)
-- Runtime inspection (inventories, items, weapons, attachments)
-- Tooling configuration (networking/persistence plugins)
-- Icon Studio (rendered icons/silhouettes)
+- **Rebuild Game Database** after installing/removing packs or changing definitions
+- Use **Debug HUD** and inventory inspector pages to validate runtime state
 
-### Typical tabs/pages
+## Definition Studio
 
-The specific page set may evolve, but conceptually the Control Center groups features into:
+Menu: **Tools → ZOA → Equipment → Authoring → Definition Studio**
 
-- **Demos**
-  - Create/update demo definitions
-  - Create/update demo UI prefabs
-  - Generate/open demo scenes
-- **Definitions**
-  - Shortcuts into Definition Studio and/or database rebuild
-- **Inventories / Equipment**
-  - Runtime inspection of active inventories and equipment containers
-  - Quick actions for add/remove/move operations (debug-only)
-- **Weapon Modding**
-  - Runtime weapon instance inspection (mount graph, installed attachments)
-- **Icons**
-  - Icon Studio workflows (render icons and silhouettes from prefabs)
-- **Settings**
-  - Plugin selection (persistence backend, networking adapter)
-  - Paths for generated assets (demo content and icon output)
+Definition Studio is a unified editor for creating and browsing `DefinitionBase` assets.
 
-> Tip: When the window is open in Play Mode, it can act as a “live operations console” for debugging inventory placement, constraints, and weapon attachment graphs.
+It includes:
 
----
+- A **Definitions** tab: browse all ZOA definition types, create new definition assets, and edit them using Unity’s standard inspector.
+- A **Weapon Taxonomy** tab: a guided workflow for authoring weapon sets, families, classes, models, manufacturers, calibers, etc.
 
-## Definition Studio (UITK)
+Typical workflow:
 
-Open via:
+1. Create (or select) a **Weapon Set**
+2. Create manufacturers / families / classes for that set
+3. Create weapon models and fill in their prefabs and metadata
+4. Optionally use the preset wizard (below) to generate spawnable presets
 
-- **Tools → ZOA → Equipment → Authoring → Definition Studio**
+## Content Pack Installer
 
-Definition Studio is the primary authoring UI for all definitions used by ZOA packages, including:
+Menu: **Tools → ZOA → Equipment → Content Pack Installer**
 
-- Item definitions (base inventory items)
-- Equipment slot definitions / container definitions
-- Weapon modding definitions (attachments, mount point types, etc.)
-- Weapon taxonomy definitions (weapon sets, manufacturers, families, classes, calibers, models)
-- Weapon definitions (an item definition with mount points)
+The Content Pack Installer installs optional definition packs into your project and performs validation.
 
-### Weapon taxonomy workflow
+See: [Content Pack Installer](content-pack-installer.md)
 
-The weapon taxonomy workflow is designed to keep authored data coherent:
+## Project Configurator
 
-1. Create a **Weapon Set**
-2. Create one or more **Manufacturers**
-3. Create **Families**, **Classes**, **Calibers**
-4. Create **Models** (ties together manufacturer + family + class + caliber)
-5. Create **Weapon Definitions** (actual item definitions that reference a model and define mount points)
+Menu: **Tools → ZOA → Equipment → Project Configurator**
 
-See: **Tutorials → Create a Weapon Set and Taxonomy (Xenotek Striker)**.
+Use this when you want to add ZOA Equipment to an *existing* scene (or bootstrap an empty scene) without generating demo content.
 
----
+See: [Project Configurator](project-configurator.md)
 
-## Icon Studio
+## Demo Wizard
 
-Icon Studio is integrated into the Control Center and supports:
+Menu: **Tools → ZOA → Equipment → Demos → Wizard**
 
-- Rendering **item icons** from 3D prefabs
-- Rendering **silhouettes** for inventory placement (grid/bag previews)
-- Optional post-processing (cropping, padding, background, outlines/shadows depending on pipeline)
+The demo wizard is a convenience flow that:
 
-### Typical workflow
+- Creates demo definitions (if missing)
+- Creates/updates a demo scene
+- Installs the necessary runtime components to make the demo playable
 
-1. Ensure your definition has an **icon prefab** assigned (e.g., `ItemDefinition.iconPrefab` / `WeaponDefinition.iconPrefab`).
-2. Open the Control Center → **Icons**.
-3. Select definitions to process.
-4. Render icons/silhouettes to generated textures.
-5. Apply results back onto the definitions.
+See: [Demos & Samples](demos-and-samples.md)
 
-See: **Tutorials → Generate Icons with Icon Studio**.
+## Weapon Modding wizards
 
----
+Weapon modding includes dedicated editor tooling under **Tools → ZOA → Weapon Modding**.
 
-## Demo wizards
+### Create Weapon Preset
 
-If you import the demo sample (recommended), you get menu items under:
+Menu: **Tools → ZOA → Weapon Modding → Create Weapon Preset…**
 
-- **Tools → ZOA → Equipment → Demos → ...**
+Generates a preset (definitions + prefab) from a model, optionally installing attachments and auto-detecting mount points.
 
-These wizards generate:
+See: [Create Weapon Presets](weapon-preset-wizard.md)
 
-- Demo definitions
-- Demo UI prefabs (inventory UI + debug HUD)
-- Demo scene environment objects (camera, light, terrain) and a player controller
+## Notes on UI technologies
 
----
+ZOA uses multiple Unity UI technologies depending on context:
 
-## Plugin manager (networking and persistence)
-
-ZOA is built to be **host-project friendly**, meaning it should integrate with a team’s existing networking or persistence stack.
-
-From the Control Center settings you can:
-
-- Select the active **Networking Adapter** (e.g., Netick vs Netcode for GameObjects)
-- Select the active **Save Backend** (e.g., local file vs database backend)
-- Optionally install/remove **content packs** (genre weapon sets) if configured for your distribution
-
-See: **Networking** and **Persistence** for details.
+- **UI Toolkit** for modern editor windows (Control Center, Definition Studio)
+- **IMGUI** for some legacy/editor workflows and some lightweight runtime UI
+- **uGUI** (Canvas-based) for runtime components that benefit from standard Unity UI (e.g., the Weapon Modding Inspector)

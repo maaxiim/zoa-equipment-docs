@@ -1,4 +1,4 @@
-# ZOA Equipment
+# 🛡️ ZOA.Equipment
 
 Package: `com.zoa.equipment`
 

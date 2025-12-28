@@ -1,4 +1,4 @@
-# Create Weapon Definitions and Attachments
+# 🧬 Tutorial: Weapon Definitions
 
 This tutorial continues from **Create a Weapon Set and Taxonomy (Xenotek Striker)**.
 
@@ -168,3 +168,9 @@ The next tutorial covers the Icon Studio workflow.
 Continue with:
 
 - **Tutorials → Generate Icons with Icon Studio**
+
+## Next steps
+
+- [Create Weapon Presets](weapon-preset-wizard.md) (generate spawnable preset prefabs + preset definitions)
+- [Runtime Weapon Modding Inspector](weapon-modding-inspector.md) (test mount compatibility and attachment workflows)
+- [Generate Icons with Icon Studio](tutorial-icon-studio.md)

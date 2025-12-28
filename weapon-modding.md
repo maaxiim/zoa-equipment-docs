@@ -1,151 +1,132 @@
-# Weapon Modding
+# 🔧 ZOA.WeaponModding
 
-ZOA Weapon Modding provides a definition-driven system for:
+ZOA’s weapon modding system provides a data-driven way to build Tarkov-style weapons:
 
-- Authoring **weapons** and **attachments** as ScriptableObjects
-- Defining **mount points** and **compatibility rules**
-- Managing **runtime weapon instances** (installed attachments, state)
-- Persisting and networking weapon state through pluggable systems
+- Weapons are made of **base models** plus **attachments**
+- Attachments are installed into named **mount points**
+- Compatibility is defined by the weapon + mount + attachment definitions
 
----
+ZOA separates **definition data** (ScriptableObjects) from **runtime state** (instances). This keeps authoring workflows fast while still being multiplayer- and persistence-ready.
 
-## Conceptual model
+## Core concepts
 
-### Static authoring (definitions)
+### Weapon sets
+A **Weapon Set** groups weapon-related definitions that belong together (e.g., “Sci-Fi Pack”, “WWII Pack”, “Ancient Japan”).
 
-Definitions are ScriptableObjects that represent “what something is”:
+Weapon sets are also the primary unit for:
 
-- **WeaponDefinition**: a weapon item, including its mount points
-- **AttachmentDefinition**: an attachable item, potentially providing additional mount points
-- **Mount point metadata**: how/where an attachment can be installed
+- Content pack installation
+- Suggested output folders in wizards
+- Scoped browsing/filtering in Definition Studio
 
-Separately, ZOA supports a **weapon taxonomy** (also ScriptableObjects) to keep large weapon libraries organized and consistent.
+### Manufacturers, families, and models
+ZOA supports a taxonomy that lets you define weapons at different levels:
 
-### Dynamic state (runtime instances)
+- **Manufacturer**: brand / faction / foundry (e.g., *Xenotek*)
+- **Family / series**: a common platform (e.g., *Striker Series*)
+- **Weapon model**: the base weapon definition (e.g., *XR-5 Striker*)
 
-Runtime instances represent “what exists right now”:
+This taxonomy is primarily an authoring feature: it helps you keep large libraries navigable.
 
-- **WeaponInstance**: a specific weapon the player owns
-- Installed attachments are stored as runtime state, not on the definition
-- Instances are what get saved/loaded and replicated over the network
+### Mount points
+A mount point is a named slot on a weapon model that can accept attachments.
 
----
+Common examples:
 
-## Weapon taxonomy definitions
+- `TopRail`
+- `BottomRail`
+- `Muzzle`
+- `Optic`
+- `Stock`
+- `Magazine`
 
-The taxonomy system is optional but strongly recommended for any non-trivial project. It allows you to build a structured weapon library that can span multiple manufacturers and series while remaining searchable and consistent.
+Mount points are represented in two places:
 
-### Core taxonomy types
+- **Definition-time**: mount point metadata (names, compatibility tags, UI hints)
+- **Prefab-time**: transforms/markers on the weapon prefab that represent the physical location
 
-- **Weapon Set**
-  - Top-level grouping for a genre/setting/faction (e.g., “Xenotek Striker Series”, “WWII Allied”, “Ancient Rome”)
-- **Weapon Manufacturer**
-  - Brand/producer (e.g., “Xenotek”, “Springfield Armory”)
-- **Weapon Family**
-  - Series/platform grouping (e.g., “Striker”, “AR-15”, “AK”, “Mauser 98”)
-- **Weapon Class**
-  - Broad type (pistol, shotgun, assault rifle)
-  - Typically provides defaults like inventory footprint and tags
-- **Weapon Caliber**
-  - Ammunition/caliber identity (e.g., 9×19mm, 5.56×45mm)
-  - Typically provides tags used by compatibility or ammo systems
-- **Weapon Model**
-  - A specific model tying taxonomy together:
-    - Manufacturer + family + class + caliber
-    - Optional icon/prefab metadata for faster authoring
+### Attachments
+An attachment is an item that can be mounted into a mount point, such as:
 
-### Why a taxonomy?
+- sights
+- foregrips
+- suppressors
+- magazines
+- lasers / lights
 
-A taxonomy enables:
+Compatibility can be defined using tags (e.g., “PicatinnyRail”, “Muzzle_556”) or more specific rules depending on your project.
 
-- Consistent naming and classification
-- Shared defaults (e.g., footprint sizes per class)
-- “Content packs” by genre (install a weapon set without dragging unrelated definitions into your project)
-- Better editor UX for large libraries (filters, selectors, search)
+### Weapon presets
+A **Weapon Preset** is a *spawnable configuration* of a weapon model:
 
----
+- A prefab (often a variant) that represents the model
+- Optional default attachments already installed
+- A definition asset describing the preset
 
-## Weapon definitions
+Presets are the recommended unit for:
 
-A **WeaponDefinition** is the actual item definition that can exist in an inventory. It is an inventory ItemDefinition plus additional weapon metadata.
+- Spawning weapons in demos and content packs
+- Generating icons consistently (the icon tool renders the preset prefab)
 
-Common fields include:
+See: [Create Weapon Presets](weapon-preset-wizard.md)
 
-- Display name, description, tags
-- Icon/silhouette/prefab references (for UI + Icon Studio)
-- Link to a **WeaponModelDefinition**
-- A list of **root mount points** (e.g., optic, barrel, underbarrel)
-
----
-
-## Attachment definitions
-
-Attachments are inventory items that can be installed into a mount point.
-
-Attachment definitions typically define:
-
-- Which mount point types/tags they can attach to
-- Optional mount points that the attachment provides (e.g., an optic rail that enables mounting optics)
-
-This enables nested attachment graphs:
-
-- Weapon → Rail → Optic
-- Weapon → Handguard → Foregrip + Laser
-
----
-
-## Authoring workflows
+## Authoring tools
 
 ### Definition Studio
+Menu: **Tools → ZOA → Equipment → Authoring → Definition Studio**
 
-The recommended path is:
+Use this to create and browse the taxonomy (weapon sets, manufacturers, families, models, attachments, etc.).
 
-- **Tools → ZOA → Equipment → Authoring → Definition Studio**
+### Create Weapon Preset wizard
+Menu: **Tools → ZOA → Weapon Modding → Create Weapon Preset…**
 
-Definition Studio provides:
+This wizard:
 
-- Browsing, filtering, and creating all weapon/taxonomy definitions
-- Weapon set/manufacturer/family/model workflows
-- Validation that referenced definitions belong to the same weapon set (where applicable)
+- Prefills a sensible output folder based on the weapon set/model
+- Auto-detects mount points using prefab traversal and heuristics
+- Can auto-install selected attachments
+- Generates a prefab asset and a preset definition
 
-### Manual asset creation (advanced)
+See: [Create Weapon Presets](weapon-preset-wizard.md)
 
-All definitions also expose CreateAssetMenu entries (useful for power users), but the Studio reduces error-prone manual linking.
+## Runtime systems
 
----
+### Weapon instances
+At runtime, weapons become **instances**:
 
-## Runtime inspection and debugging
+- the weapon item instance
+- the set of installed attachment instances
+- mount point state
 
-### Control Center
+The runtime layer is responsible for:
 
-Open:
+- Validating install/detach operations
+- Updating persistence state
+- Broadcasting changes for UI refresh
 
-- **Tools → ZOA → Equipment → Control Center (UITK)**
+### WeaponInstanceService
+The weapon modding flow is typically mediated by a **WeaponInstanceService**.
 
-Use the **Weapon Modding** page/tab to inspect:
+Responsibilities include:
 
-- Weapon instances in the scene
-- Installed attachments and mount graph
-- Compatibility/constraint failures
+- Creating or retrieving a `WeaponInstance` for a given weapon `ItemInstance`
+- Installing attachments from an inventory into a mount point
+- Detaching attachments back into an inventory
+- Raising a state change event so UI can update
 
-### Debug HUD (demo)
+### Runtime Weapon Modding Inspector
+ZOA includes a runtime inspector UI that can render a weapon preview and show mount point UI.
 
-The demo HUD is intended for rapid iteration:
+See: [Runtime Weapon Modding Inspector](weapon-modding-inspector.md)
 
-- Spawn weapons/attachments
-- Install/uninstall attachments
-- Observe how inventory visuals respond (icons, silhouettes, stack indicators)
+## Multiplayer and persistence
 
----
+ZOA is designed to work in multiplayer and to persist weapon configurations:
 
-## Persistence and networking
-
-Weapon instance state is designed to be:
-
-- **Persisted** via ZOA Persistence (SaveRoot / weapon instance serialization)
-- **Replicated** via ZOA Foundation networking abstractions and the selected networking adapter
+- The weapon’s installed attachments are serializable state.
+- In multiplayer, the **authoritative side** (server/host) should perform the install/detach and replicate the resulting state.
 
 See:
 
-- **Persistence** for save/load backend configuration
-- **Networking** for adapter selection and integration constraints
+- [Networking](networking.md)
+- [Persistence](persistence.md)

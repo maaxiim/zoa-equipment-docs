@@ -1,4 +1,4 @@
-# Extensibility
+# 🔌 Extensibility
 
 ZOA is designed to be extended without modifying package source.
 

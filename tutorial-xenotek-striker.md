@@ -1,4 +1,4 @@
-# Create a Weapon Set and Taxonomy (Xenotek Striker)
+# 🚀 Tutorial: Xenotek “Striker” Series
 
 This tutorial walks you through creating a complete weapon taxonomy using the built-in Definition Studio.
 
@@ -192,10 +192,13 @@ Before creating actual weapons:
 
 ---
 
-## Next step
+## Next steps
 
 You now have a complete taxonomy.
 
 Continue with:
 
-- **Tutorials → Create Weapon Definitions and Attachments**
+- [Create Weapon Definitions](tutorial-weapon-definitions.md) (fill in attachments, mount points, calibers)
+- [Create Weapon Presets](weapon-preset-wizard.md) (spawnable prefab variants + default attachments)
+- [Runtime Weapon Modding Inspector](weapon-modding-inspector.md)
+- [Generate Icons with Icon Studio](tutorial-icon-studio.md)

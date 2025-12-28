@@ -1,4 +1,4 @@
-# ZOA Inventory
+# 🎒 ZOA.Inventory
 
 Package: `com.zoa.inventory`
 

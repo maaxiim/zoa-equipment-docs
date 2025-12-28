@@ -1,123 +1,80 @@
-# Getting Started
+# 🚀 Getting Started
 
-This section takes you from an empty Unity project to a working demo that exercises the primary flows:
-
-- Inventory (grid + bag)
-- Equipment slots
-- Container items (e.g., backpack with internal inventory)
-- Weapon modding (mount points + attachments)
-- Optional persistence + networking configuration
-- Editor tooling (Control Center + Definition Studio + Icon Studio)
-
----
+This guide gets you from a fresh Unity project to a working ZOA Equipment demo, and shows how to integrate the runtime components into an existing scene.
 
 ## Requirements
 
-### Unity version
+- Unity **6000.3.x** (Unity 6) or newer (the demo and tools are tested on Unity 6000.3.2f1)
+- Unity packages (recommended):
+  - **Input System** (`com.unity.inputsystem`)
+  - **TextMeshPro** (for runtime UI)
 
-The packages are developed against Unity 6 / **6000.3.x**. The demo workflow has been validated on **Unity 6000.3.2f1**.
+> If you do not install the Input System, most runtime systems still function, but you will lose default hotkeys and some UI conveniences.
 
-### Required Unity packages
+## Install the packages
 
-- **Input System**: `com.unity.inputsystem`
+You can install ZOA packages the same way you install any UPM package:
 
-ZOA demo components and the UI Toolkit debug tooling assume the Input System is installed and enabled.
+- Add them via a scoped registry, Git URL, or local package path
+- Ensure the packages appear in **Window → Package Manager**
 
-### Project settings
+At minimum, most projects will use:
 
-1. Open **Edit → Project Settings → Player**
-2. Set **Active Input Handling** to **Input System Package (New)** (or “Both” if you still have legacy input)
-3. Unity will prompt for a restart
+- `com.zoa.foundation`
+- `com.zoa.inventory`
+- `com.zoa.equipment`
 
-If your scene includes UI, ensure you have an **EventSystem** with **InputSystemUIInputModule**.
+Add as needed:
 
----
+- `com.zoa.weaponmodding`
+- `com.zoa.persistence`
+- `com.zoa.networking`
 
-## Install the ZOA packages
+## Import samples (recommended)
 
-If you are developing locally:
-
-1. Copy package folders into your project under `Packages/`:
-   - `com.zoa.foundation`
-   - `com.zoa.inventory`
-   - `com.zoa.weaponmodding`
-   - `com.zoa.equipment`
-   - `com.zoa.persistence` (optional but recommended if you want save/load)
-2. Open **Window → Package Manager** and verify packages import successfully.
-
-If you are distributing via Git/UPM, prefer “Add package from git URL” and keep your docs in GitBook (Git Sync).
-
----
-
-## Import the demo sample
-
-The reference demo content is shipped as a UPM Sample so it is optional and removable:
+ZOA ships demo assets via Unity’s **Samples** workflow.
 
 1. Open **Window → Package Manager**
 2. Select **ZOA Equipment**
-3. In the right panel, open **Samples**
-4. Click **Import** on **Equipment Demo**
+3. In the **Samples** panel, import **Equipment Demo**
 
-This creates demo/editor scripts and runtime prefabs under your project (outside the Package Cache), so teams can delete or modify them without touching the packages.
+This will copy demo assets into:
 
----
+- `Assets/Samples/ZOA Equipment/<version>/Equipment Demo/…`
 
-## Generate demo definitions, UI, and scene
+## Create demo definitions + demo scene
 
-Once the sample is imported, open the **ZOA Equipment Control Center**:
+Use the demo wizard:
 
-- **Tools → ZOA → Equipment → Control Center (UITK)**
+- **Tools → ZOA → Equipment → Demos → Wizard**
 
-From the Control Center (or directly via menu items):
+From the wizard you can:
 
-- **Tools → ZOA → Equipment → Demos → Create or Update Demo Definitions**
-- **Tools → ZOA → Equipment → Demos → Create or Update Demo UI Prefabs**
-- **Tools → ZOA → Equipment → Demos → Generate Demo Scene (Open)**
+- Generate/update a demo Game Database
+- Generate a demo scene
+- Install optional content packs (depending on your setup)
 
-This produces:
+If you want to start from a clean scene, the demo wizard can generate a complete demo environment.
 
-- Demo definitions under `Assets/ZOAEquipmentDemo/Definitions`
-- Demo prefabs under `Assets/ZOAEquipmentDemo/Prefabs`
-- A demo scene under `Assets/ZOAEquipmentDemo/Scenes`
+## Add ZOA Equipment to an existing scene
 
----
+If you already have your own level, player controller, cameras, etc, you should *not* generate the full demo scene.
 
-## Default controls
+Instead, use:
 
-The demo ships with sensible default actions/bindings. If you wire your own InputActions, you can override these by assigning InputActionReferences/InputActionProperties on the demo components.
+- **Tools → ZOA → Equipment → Project Configurator**
 
-Common defaults:
+The Project Configurator can add:
 
-- Toggle Inventory UI: `I` / `Tab` / Gamepad `Y`
-- Toggle Debug HUD: `` ` `` / `F1` / Gamepad `Start`
-- Move: `WASD` / Arrow keys / Gamepad left stick
-- Look: Mouse delta / Gamepad right stick
-- Fire: Mouse left button / Gamepad right trigger
-- Sprint: Left Shift / Gamepad left stick press
-- Jump: Space / Gamepad south button
+- A minimal **player inventory + equipment** setup
+- A **loot container** interactable
+- The demo **inventory UI manager** (so you can test quickly)
 
-If an action reference is not assigned, ZOA demo components fall back to `ZOA.Foundation.Unity.Input.ZOAInputDefaults`.
+You can then replace the demo player capsule and demo UI with your own systems.
 
----
+## Next steps
 
-## Verify it works
-
-In the demo scene, verify:
-
-- You can open/close the inventory UI (toggle keybind)
-- You can drag items between inventories (player ↔ loot)
-- You can equip an item into an equipment slot (e.g., chest armor into Chest)
-- You can open a container item’s internal inventory (e.g., backpack contents)
-- You can install/detach weapon attachments (weapon modding flow)
-- (Optional) You can save/load via `ZOASaveSystem` when configured
-
----
-
-## Where to go next
-
-- Architecture and data model: **Core Concepts**
-- Inventory rules and shapes: **ZOA Inventory**
-- Weapon taxonomy + authoring: **ZOA Weapon Modding**
-- Save backends: **ZOA Persistence**
-- Multiplayer integration: **Networking**
-- End-to-end tutorial: **Tutorials**
+- Learn the runtime state model: [Core Concepts](core-concepts.md)
+- Learn the inventory + equipment definitions: [Inventory](inventory.md) and [Equipment](equipment.md)
+- Create weapons and attachments: [Weapon Modding](weapon-modding.md)
+- Install curated packs: [Content Packs](content-packs.md)

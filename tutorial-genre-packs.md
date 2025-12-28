@@ -1,117 +1,80 @@
-# Install Genre Weapon Packs
+# 🗺️ Genre Packs
 
-This tutorial explains how to structure and install **genre weapon sets** as optional content packs so teams don’t inherit definitions they will never use.
+This tutorial shows how to install (and validate) weapon packs for a specific genre, e.g. **WWII**, **Science Fiction**, or **Cosmic Horror**.
 
-The design goal:
+The workflow is the same for all packs.
 
-- A WWII team installs WWII packs only.
-- A Western team installs Western packs only.
-- A Sci‑fi team installs Sci‑fi packs only.
+## 1) Open the installer
 
----
+Menu: **Tools → ZOA → Equipment → Content Pack Installer**
 
-## The core unit: Weapon Set
+The window has two main panels:
 
-A genre pack should always have a clear “root”:
+- **Available Packs** (left)
+- **Validation / Install Log** (right)
 
-- One **WeaponSetDefinition** per pack (or a small number of sets if required)
-- Everything in the pack points back to that set:
-  - manufacturers
-  - families
-  - classes
-  - calibers
-  - models
-  - weapon definitions
-  - attachments
+When you click a pack on the left, the right panel will show the pack details and the definitions it contains.
 
-This makes it easy to:
+## 2) Validate a pack
 
-- filter in Definition Studio
-- export/migrate the pack
-- validate that links remain consistent
+Select a pack and click **Validate**.
 
----
+Validation checks for:
 
-## Recommended pack structure (in Assets)
+- Missing or malformed manifests
+- Duplicate IDs
+- Missing definition assets
+- Broken references
 
-If a pack is imported into `Assets/`, use a structure like:
+If validation fails, fix the issue in the pack folder and validate again.
 
-- `Assets/ZOA/ContentPacks/Weapons/SciFi_XenotekStriker/`
-  - `Definitions/`
-    - `WeaponSet.asset`
-    - `Manufacturers/`
-    - `Families/`
-    - `Classes/`
-    - `Calibers/`
-    - `Models/`
-    - `Weapons/`
-    - `Attachments/`
-  - `Prefabs/` (optional)
-  - `Icons/` (optional, or generated via Icon Studio)
+## 3) Install a pack
 
----
+Select the pack and click **Install**.
 
-## Distribution option A: Sample-based packs
+By default, packs are installed into:
 
-This is the best “first implementation” because it avoids special build-time inclusion rules.
+- `Assets/ZOA/ContentPacks/<PackId>/`
 
-Where it lives:
+After install, you typically want to rebuild your game database so the new definitions become available:
 
-- `com.zoa.weaponmodding/Samples~/WeaponPacks/SciFi_XenotekStriker/…`
+- Click **Rebuild Database** (inside the installer), or
+- Use the database tools in the Control Center
 
-How a team installs it:
+## 4) Uninstall a pack
 
-1. Package Manager → select the package → Samples
-2. Import the desired weapon pack sample
-3. Rebuild the `GameDatabase`
+Select an installed pack and click **Uninstall**.
 
-How a team removes it:
+The installer removes the installed copy of the pack from your project, returning you to a “clean” state.
 
-- Delete the imported folder under `Assets/`
+## Example setup patterns
 
----
+### Pattern A: A WWII-only project
 
-## Distribution option B: Separate UPM packages
+Install:
 
-This is best when:
+- `WWI` (optional)
+- `WWII`
 
-- packs are very large
-- you maintain them in separate repos
-- you want to version content independently of code
+Skip:
 
-Naming convention:
+- `ScienceFiction`, `CosmicHorror`, `Western`, ...
 
-- `com.zoa.content.weapons.scifi-xenotek`
-- `com.zoa.content.weapons.ww2-allies`
-- `com.zoa.content.weapons.ancient-rome`
+### Pattern B: A modern shooter
 
-Install via Package Manager (git URL or registry).
+Install:
 
-You must ensure your database builder includes package assets, or that the pack installs into Assets during build/prebuild.
+- `ModernWarfare_US_EU` or `ModernWarfare_Russian`
+- (Optional) `ModernWarfare` for shared baselines
 
----
+### Pattern C: An ancient setting
 
-## Installing a pack into a project
+Install:
 
-Regardless of distribution method:
+- `AncientWorld`
+- One or more culture packs (`AncientRoman`, `AncientJapanese`, `AncientChinese`, `AncientMesopotamian`)
 
-1. Install/import the pack
-2. Rebuild your `GameDatabase`
-3. Run Icon Studio if icons/silhouettes are missing
-4. Validate in the demo (spawn items and attach mods)
+## Next steps
 
----
-
-## Pack catalog recommendations
-
-See **Content Packs** for a suggested catalog (WWI/WWII/Western/Sci‑fi/etc.).
-
----
-
-## Next step
-
-Once your packs are structured, you can:
-
-- Automate pack installation inside your studio templates
-- Generate icons in CI (Icon Studio batch mode)
-- Publish packs as separate UPM packages per genre
+- Use the [Weapon Definition](tutorial-weapon-definitions.md) tooling to create your own manufacturers and weapon families.
+- Use the [Create Weapon Presets](weapon-preset-wizard.md) wizard to generate spawn-ready presets and icon prefab variants.

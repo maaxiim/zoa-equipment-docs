@@ -1,109 +1,65 @@
-# UI and Visuals
+# ✨ UI & Visuals
 
-ZOA provides two layers of UI/visual support:
+ZOA focuses on gameplay systems (inventory, equipment, modding) but ships enough UI to let you:
 
-1. **Editor tooling** (Control Center, Definition Studio, Icon Studio)
-2. **Runtime UI patterns** (inventory grids, equipment panels, debug HUD)
+- Validate the systems in a demo scene
+- Bootstrap your own UI quickly
+- Use the provided UI as reference implementations
 
-The packages intentionally avoid forcing a single UI architecture; the demo is meant to be a reference implementation that teams can replace.
+ZOA UI currently mixes a few Unity technologies depending on context:
 
----
+- **Editor UI**: Unity UI Toolkit (Control Center, installer tools)
+- **Runtime inventory UI**: IMGUI (fast iteration, zero prefab dependencies)
+- **Runtime weapon inspector**: uGUI (Canvas + RenderTexture preview)
 
-## Inventory UI concepts
+## Inventory UI
 
-### Icons and silhouettes
+Inventory UI is covered in detail here:
 
-Definitions support:
+- [Inventory UI](inventory-ui.md)
 
-- **Icon texture**: what you show in the UI
-- **Silhouette texture**: a simplified shape used for:
-  - placement previews
-  - blocked/overlap indicators
-  - attachment-aware overlays
+Highlights:
 
-### Stack indicators
+- Every runtime inventory is represented by an `InventoryComponent`
+- UI screens can bind/unbind to different inventories (useful for loot containers)
+- Equipment slots use a slot panel; bags/pouches use a grid panel
 
-Stacks are represented as runtime state; UI typically shows:
+## Weapon Modding Inspector UI
 
-- quantity / count
-- max stack size (optional)
-- weight (optional)
-- warning state when constraints are violated
+The runtime inspector UI renders a 3D preview and presents mount points.
 
-### Attachment-aware visuals
+- [Runtime Weapon Modding Inspector](weapon-modding-inspector.md)
 
-Weapon modding introduces an important UX requirement:
+## Icon generation and beautification
 
-- A weapon’s icon may need to change based on installed attachments
+ZOA includes tooling to generate icons so inventory UI can look presentable quickly.
 
-ZOA supports two primary strategies:
+Typical outputs:
 
-1. **Static icon sets** (hand-authored variants, selected by installed attachment tags)
-2. **Dynamic icon rendering** (Icon Studio pipeline renders a new icon)
+- Item icons (PNG)
+- Silhouettes / backgrounds
+- Stacking indicators (count overlays)
+- Weapon icons that reflect installed attachments (via preset prefabs)
 
----
+See:
 
-## Icon Studio
+- [Icon Studio](tutorial-icon-studio.md)
 
-Icon Studio is an editor workflow for producing consistent, high-quality icons and silhouettes.
+> The icon workflow is render-pipeline dependent. If your project uses HDRP, you can target higher fidelity out of the box. URP/Built-in can still generate icons, but you may need to adjust lighting and post-processing.
 
-### Inputs
+## Best practices
 
-- A **3D prefab** assigned to the definition (e.g., `ItemDefinition.iconPrefab`)
-- Render settings (camera framing, background, padding)
+### Keep UI as a view
+Treat inventory/equipment as authoritative state and UI as a view:
 
-### Outputs
+- Inventory UI should **read** from runtime components
+- Interactions (move, split, attach, detach) should go through runtime services
+- The same inventory can have multiple UIs (spectator / admin tools)
 
-- **Icon texture** (UI-ready)
-- **Silhouette texture** (UI overlay/preview-ready)
+### Prefer services for gameplay operations
+UI should not directly mutate backing stores. Instead, use:
 
-### Pipeline notes
+- Inventory operations (`TryMoveTo`, `TryRemove`, etc.)
+- Weapon modding operations (`TryInstallFromInventory`, `TryDetachToInventory`)
 
-- The renderer targets high-quality results and is HDRP-friendly by default.
-- The workflow is not pipeline-locked; it can render basic output even outside HDRP.
-- Post-processing is handled in editor utilities (crop/pad/composite).
-
----
-
-## Demo UI prefabs
-
-The demo sample includes prefabs that demonstrate:
-
-- inventory panel with grid slots
-- equipment panel with slot widgets
-- a debug HUD for spawning items and inspecting runtime state
-
-These are generated/installed via:
-
-- **Tools → ZOA → Equipment → Demos → Create or Update Demo UI Prefabs**
-
-Teams can treat these as:
-
-- A starting point for production UI, or
-- A reference implementation to rewrite in their own UI framework
-
----
-
-## Input routing and UI interaction
-
-A common failure mode is:
-
-- Player controller locks cursor and eats pointer input
-- UI becomes non-interactive
-
-The demo addresses this by:
-
-- Separating **gameplay** vs **UI** action maps
-- Unlocking cursor when UI is visible
-- Using the `InputSystemUIInputModule`
-
-See **Input System** for practical setup guidance.
-
----
-
-## Recommended production patterns
-
-- Keep definition icons and silhouettes in a dedicated folder (e.g., `Assets/Art/Icons/ZOA/`).
-- Keep prefabs used for icon rendering in a separate folder (e.g., `Assets/Art/IconPrefabs/`).
-- Automate icon generation as part of your authoring workflow (Icon Studio batch mode).
-- For weapons, standardize mount point naming and use consistent camera framing to keep icons comparable.
+This keeps persistence and networking predictable.

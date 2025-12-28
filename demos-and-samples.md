@@ -1,59 +1,67 @@
-# Demos and Samples
+# 🧪 Demos & Samples
 
-ZOA packages ship demo content using Unity’s **Samples** workflow.
+ZOA ships demo scenes, demo content, and helper tooling as Unity **Samples**.
 
-This is intentional:
+This keeps your core project clean: you import demos only when you want them.
 
-- The package cache stays clean and immutable
-- Teams can import demo content into `Assets/` and freely modify/delete it
-- Optional content (genre weapon packs) can be installed without bloating every project
+## Importing the demo
 
----
+1. Open **Window → Package Manager**
+2. Select **ZOA Equipment**
+3. In the **Samples** panel, import **Equipment Demo**
 
-## Equipment Demo sample
+Unity will copy the sample files into:
 
-In Package Manager:
+- `Assets/Samples/ZOA Equipment/<version>/Equipment Demo/`
 
-1. Select **ZOA Equipment**
-2. Open **Samples**
-3. Import **Equipment Demo**
+The demo includes:
 
-The demo sample typically includes:
+- Demo definitions (weapons, attachments, inventory items)
+- A demo scene generator / wizard
+- Runtime UI for inventory + equipment
+- Weapon modding inspector demo integration (if installed)
 
-- A demo scene generator (environment, player, camera, light)
-- Demo definitions (items, weapons, attachments, containers)
-- Demo UI prefabs (inventory/equipment UI + debug HUD)
-- Utility scripts used only by the sample
+## Demo Wizard
 
-### Generation menu items
+Open:
 
-After importing, you will see menu items such as:
+- **Tools → ZOA → Equipment → Demos → Wizard**
 
-- **Tools → ZOA → Equipment → Demos → Create or Update Demo Definitions**
-- **Tools → ZOA → Equipment → Demos → Create or Update Demo UI Prefabs**
-- **Tools → ZOA → Equipment → Demos → Generate Demo Scene (Open)**
+Typical workflow:
 
----
+1. **Build or update demo definitions** (Game Database)
+2. **Generate/Open the demo scene**
+3. Press Play and use the default hotkeys to open inventory UI
 
-## Definition-first workflow
+## Demo scene bootstrap
 
-Even in the demo, the intended pipeline is:
+The demo generator can create or update:
 
-1. Author definitions (manually or via Definition Studio)
-2. Build/update your `GameDatabase`
-3. Run/inspect in demo scene
-4. Generate icons/silhouettes via Icon Studio as needed
+- A Main Camera
+- A Directional Light
+- A simple ground plane
+- An EventSystem configured for the Input System (when available)
 
----
+> If your project already has a camera/lighting/player controller, use the [Project Configurator](project-configurator.md) instead of generating a full demo scene.
 
-## Optional content packs (genre weapon sets)
+## Project Configurator vs Demo Generator
 
-To avoid shipping every project with thousands of irrelevant definitions, ZOA supports optional **Content Packs**.
+Use **Demo Generator** when:
 
-A content pack is typically distributed as one of:
+- You want a clean, standalone demo scene to validate the package
+- You want to see how the sample content is structured
 
-- A Sample (recommended for early iterations)
-- A separate UPM package (recommended for large-scale content libraries)
-- A “definition generator” editor script that installs content into your project (useful when schema evolves frequently)
+Use **Project Configurator** when:
 
-See **Content Packs** for recommended structure and a proposed pack catalog.
+- You already have your own level and player controller
+- You want to add ZOA inventories/loot containers to an existing project
+- You want only the minimal runtime objects needed to test interaction
+
+## Sample content packs
+
+Some large content is distributed as optional packs:
+
+- Genre weapon sets (Sci-Fi, WWII, Fantasy, etc.)
+- Country/region subsets (US/EU modern, Russian modern, etc.)
+
+Install them via the [Content Pack Installer](content-pack-installer.md).

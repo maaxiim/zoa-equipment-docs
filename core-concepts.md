@@ -1,4 +1,4 @@
-# Core Concepts
+# 🧠 Core Concepts
 
 ZOA Equipment is explicitly designed around three principles:
 
