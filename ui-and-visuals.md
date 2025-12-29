@@ -47,6 +47,12 @@ See:
 
 > The icon workflow is render-pipeline dependent. If your project uses HDRP, you can target higher fidelity out of the box. URP/Built-in can still generate icons, but you may need to adjust lighting and post-processing.
 
+## Theming
+
+ZOA Equipment includes a **UI Theme Manager** that can apply a consistent look & feel to the Inventory UI and Debug HUD. Themes are provided as assets (and optional Theme Packs) so teams can quickly match their project genre without rewriting UI code.
+
+See: [UI Theme Manager](ui-theme-manager.md).
+
 ## Best practices
 
 ### Keep UI as a view

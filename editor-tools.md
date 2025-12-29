@@ -54,6 +54,33 @@ Use this when you want to add ZOA Equipment to an *existing* scene (or bootstrap
 
 See: [Project Configurator](project-configurator.md)
 
+## UI Theme Manager
+
+The **UI Theme Manager** lets you create, edit, preview, and install UI themes for ZOA’s runtime UI.
+
+You can use it to:
+
+- Build a clean, readable dark UI (default)
+- Install genre-flavoured Theme Packs (Survival, Fantasy, Sci-Fi, Horror)
+- Export your own themes as Theme Packs for distribution
+
+Menu:
+
+- Tools ▸ ZOA ▸ UI ▸ Theme Manager
+
+See: [UI Theme Manager](ui-theme-manager.md)
+
+## Debug HUD Item Spawner
+
+The runtime **ZOA Equipment Debug HUD** includes an Item Spawner panel that can create items and place them into inventories for fast iteration:
+
+- Spawn a single item and **drag it** into a target inventory panel
+- Spawn item **groups** (packs/kits)
+- Choose a destination inventory explicitly (e.g., Player Backpack, Loot Container)
+
+If drag-and-drop is not working, verify your scene has an **EventSystem** and the correct input module (Input System).
+
+
 ## Demo Wizard
 
 Menu: **Tools → ZOA → Equipment → Demos → Wizard**

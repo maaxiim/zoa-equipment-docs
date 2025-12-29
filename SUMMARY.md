@@ -25,6 +25,8 @@
 * [Editor Tools](editor-tools.md)
 * [Project Configurator](project-configurator.md)
 * [Inventory UI](inventory-ui.md)
+* [Debug HUD](debug-hud.md)
+* [UI Theme Manager](ui-theme-manager.md)
 * [UI & Visuals](ui-and-visuals.md)
 * [Input System](input-system.md)
 

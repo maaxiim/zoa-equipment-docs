@@ -84,3 +84,51 @@ If you see compiler errors referencing `Microsoft.CSharp.RuntimeBinder`:
 - Remove `dynamic` usage from the backend implementation
 - Use strongly-typed APIs or reflection instead
 - Avoid depending on `Microsoft.CSharp` runtime binder in runtime assemblies
+
+---
+
+## Preventing contract drift (for maintainers)
+
+If you are actively developing or extending ZOA packages, one of the easiest failure modes is **contract drift**:
+
+- A type or method signature changes in a runtime package.
+- Sample code (or editor tooling) still calls the old API.
+- The project compiles in one configuration but breaks in another.
+
+### Why this happens often in Unity packages
+
+Unity makes this more likely because:
+
+- Samples are copied into `Assets/Samples/...` and are then **decoupled** from the package source.
+- Multiple asmdef boundaries can hide missing references until you change a define / platform / build target.
+- Editor scripts and runtime scripts often compile in different passes (and different assemblies).
+
+### Recommended permanent fixes
+
+These steps dramatically reduce drift:
+
+1. **Treat samples as build artifacts**
+   - Do not hand-edit imported sample files.
+   - If you need to change a sample, change it in the package, then re-import the sample.
+
+2. **Add a compile gate for samples**
+   - Include a small “samples validation” assembly (Editor-only is fine) that references every sample script.
+   - Make CI fail if samples do not compile.
+
+3. **Stabilize public contracts**
+   - Keep a small set of public interfaces/classes stable (`Core` / `Contracts`).
+   - Avoid having samples depend on internal implementation details.
+   - Prefer wrapper services (e.g., an `IInventoryUiBindingService`) over direct access to deep types.
+
+4. **Use API baselines for breaking changes**
+   - When you intentionally change a public signature, update:
+     - runtime package
+     - editor tooling
+     - samples
+     - docs
+   - In CI, build both “runtime only” and “runtime + samples” configurations.
+
+5. **Automate sample re-export**
+   - If you ship samples that mirror package code, generate them during release (or at least verify them).
+
+If you follow the above, you’ll stop re-introducing old signature mismatches during fast iteration.

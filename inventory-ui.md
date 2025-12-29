@@ -34,6 +34,16 @@ It is designed to:
 - Be driven by `InputActionProperty` fields
 - Be instantiated multiple times if your UI layout needs separate panels
 
+#### View modes: Panels vs Stacked
+
+ZOA’s runtime Inventory UI can present inventories in two ways:
+
+- **Panels view**: each bound inventory gets its own panel (best for Tarkov-style side-by-side layouts, or when multiple containers are open).
+- **Stacked view**: all inventories are rendered in a single scrollable view, one after another (useful for debugging or when you want a compact layout).
+
+A runtime toggle in the Inventory UI lets users switch between these modes without changing code.
+
+
 #### Input actions
 
 The screen exposes input action properties such as:

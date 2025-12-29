@@ -74,6 +74,7 @@ These packages are designed to be used together, but can be adopted incrementall
 - **Runtime Weapon Modding Inspector**: Tarkov-style inspection/modding panel you can open from inventory UI
 - **Content Pack Installer**: install curated weapon sets and presets by genre/country (optional feature packs)
 - **Project Configurator**: bootstrap any scene (player + inventories + loot containers + UI) without generating the full demo
+- **UI Theme Manager**: apply and preview runtime UI themes, and install optional Theme Packs (Survival/Fantasy/Sci-Fi/Horror)
 
 ### Multiplayer-ready
 
